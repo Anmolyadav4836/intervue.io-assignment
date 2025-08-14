@@ -1,8 +1,8 @@
-import { createSlice, nanoid } from '@reduxjs/toolkit'
+import { createSlice, nanoid } from '@reduxjs/toolkit';
 
 const initialState = {
-  messages: [], // {id, sender, message, time, self}
-}
+  messages: [], // Each message: {id, sender, message, time, self}
+};
 
 const chatSlice = createSlice({
   name: 'chat',
@@ -10,19 +10,25 @@ const chatSlice = createSlice({
   reducers: {
     addMessage: {
       reducer(state, action) {
-        state.messages.push(action.payload)
+        state.messages.push(action.payload);
       },
       prepare({ sender, message, time, self }) {
-        return { payload: { id: nanoid(), sender, message, time, self: !!self } }
+        return {
+          payload: {
+            id: nanoid(),
+            sender,
+            message,
+            time,
+            self: Boolean(self),
+          },
+        };
       },
     },
     clearChat(state) {
-      state.messages = []
+      state.messages = [];
     },
   },
-})
+});
 
-export const { addMessage, clearChat } = chatSlice.actions
-export default chatSlice.reducer
-
-
+export const { addMessage, clearChat } = chatSlice.actions;
+export default chatSlice.reducer;

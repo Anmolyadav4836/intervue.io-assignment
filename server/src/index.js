@@ -18,7 +18,7 @@ const ALLOWED_ORIGINS = [FRONTEND_ORIGIN, FRONTEND_URL].filter(Boolean);
 // Middleware
 app.use(
   cors({
-    origin: ALLOWED_ORIGINS.length > 0 ? ALLOWED_ORIGINS : FRONTEND_ORIGIN,
+    origin: ALLOWED_ORIGINS.length > 0 ? ALLOWED_ORIGINS : [FRONTEND_ORIGIN],
     credentials: true,
   })
 );
@@ -37,7 +37,7 @@ app.get('/health', (req, res) => {
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: ALLOWED_ORIGINS.length > 0 ? ALLOWED_ORIGINS : FRONTEND_ORIGIN,
+    origin: ALLOWED_ORIGINS.length > 0 ? ALLOWED_ORIGINS : [FRONTEND_ORIGIN],
     methods: ['GET', 'POST'],
     credentials: true,
   },
@@ -55,10 +55,10 @@ async function start() {
   }
 
   try {
-    await mongoose.connect(MONGODB_URI , {
-       useNewUrlParser: true,
-       useUnifiedTopology: true,
-       ssl: true
+    await mongoose.connect(MONGODB_URI, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+      // ssl: true, // Only enable if your MongoDB requires SSL
     });
     console.log('Connected to MongoDB');
 
@@ -74,5 +74,3 @@ async function start() {
 start();
 
 module.exports = { app, server, io };
-
-
