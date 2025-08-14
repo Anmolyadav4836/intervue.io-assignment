@@ -18,7 +18,14 @@ const ALLOWED_ORIGINS = [FRONTEND_ORIGIN, FRONTEND_URL].filter(Boolean);
 // Middleware
 app.use(
   cors({
-    origin: ALLOWED_ORIGINS.length > 0 ? ALLOWED_ORIGINS : [FRONTEND_ORIGIN],
+    origin: function (origin, callback) {
+      // Allow requests with no origin (like curl, mobile apps)
+      if (!origin) return callback(null, true);
+      if (ALLOWED_ORIGINS.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
     credentials: true,
   })
 );
